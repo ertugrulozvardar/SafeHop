@@ -29,6 +29,7 @@ import { AreaLocator, distanceKm, type LatLng } from '../../lib/geo';
 import { appleMapsUrl, googleMapsUrl, pickWaypoints } from '../../lib/navigation';
 import { chooseRoutes, routeLevel, scoreRoute } from '../../lib/routeScore';
 import { regionForBbox, toShapes } from '../../lib/shapes';
+import { noteValue } from '../../lib/review';
 import { computeMetrics } from '../../lib/stats';
 import { colors, levelColors, radius } from '../../theme';
 
@@ -157,7 +158,9 @@ export default function RouteScreen() {
       },
     })
       .then((routes) => {
-        if (!controller.signal.aborted) setPlan({ key, routes, refining: false, error: null });
+        if (controller.signal.aborted) return;
+        setPlan({ key, routes, refining: false, error: null });
+        if (routes.length > 0) noteValue(2);
       })
       .catch((e) => {
         if (isAbort(e) || controller.signal.aborted) return;

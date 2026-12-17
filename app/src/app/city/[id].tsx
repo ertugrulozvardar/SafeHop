@@ -29,6 +29,7 @@ import {
 import { type LabelCandidate, labelPoints, labelWidth, type MapRegion, placeLabels } from '../../lib/labels';
 import { regionForBbox, toShapes } from '../../lib/shapes';
 import { computeMetrics, formatRange } from '../../lib/stats';
+import { noteValue } from '../../lib/review';
 import { colors, levelColors, priceColors, radius } from '../../theme';
 
 type State =
@@ -348,7 +349,10 @@ export default function CityScreen() {
           crime={crimeAll?.byKey.get(selectedArea.key)}
           goodValue={isGoodValue(selectedArea.key)}
           onShowCrime={() => setTab('safety')}
-          onClose={() => setSelected(null)}
+          onClose={() => {
+            setSelected(null);
+            noteValue(1);
+          }}
           bottomInset={insets.bottom}
         />
       ) : selectedArea && selectedMetric ? (
@@ -358,7 +362,10 @@ export default function CityScreen() {
           metric={selectedMetric}
           filter={filter}
           onFilterChange={setFilter}
-          onClose={() => setSelected(null)}
+          onClose={() => {
+            setSelected(null);
+            noteValue(1);
+          }}
           bottomInset={insets.bottom}
         />
       ) : (
